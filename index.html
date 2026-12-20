@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beauty AI</title>
+
+<style>
+body {
+  margin: 0;
+  background: #100d19;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+header {
+  padding: 30px;
+  background: linear-gradient(135deg,#772ce8,#db46a9);
+}
+
+h1 {
+  margin: 0;
+  font-size: 32px;
+}
+
+.box {
+  background: #211a2e;
+  padding: 20px;
+  margin: 20px auto;
+  max-width: 450px;
+  border-radius: 20px;
+}
+
+button {
+  background: #b44cff;
+  color: white;
+  border: none;
+  padding: 14px 25px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 17px;
+  margin-top: 10px;
+}
+
+button:hover {
+  background: #9635e5;
+}
+
+input[type="file"] {
+  margin: 15px;
+  width: 90%;
+}
+
+.preview {
+  max-width: 100%;
+  max-height: 300px;
+  border-radius: 15px;
+  margin-top: 15px;
+}
+
+.result {
+  background: #30223f;
+  padding: 15px;
+  margin-top: 15px;
+  border-radius: 12px;
+}
+
+.score {
+  font-size: 35px;
+  color: #e18aff;
+  font-weight: bold;
+}
+
+.loading {
+  color: #d78aff;
+  font-size: 20px;
+}
+
+.hidden {
+  display: none;
+}
+
+.body-result {
+  font-size: 22px;
+  color: #e18aff;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Beauty AI ✨</h1>
+<p>اكتشف مميزاتك بشكل إيجابي</p>
+</header>
+
+<!-- الشعر -->
+<div class="box">
+<h2>الشعر 💇</h2>
+<p>ارفع صورة شعرك لوحدها</p>
+
+<input type="file" accept="image/*" id="hairPhoto">
+
+<br>
+<img id="hairPreview" class="preview hidden">
+
+<br>
+<button onclick="scan('hair')">افحص الشعر</button>
+
+<p id="hairLoading" class="loading hidden">جاري المسح... 🔍</p>
+
+<div id="hairResult" class="result hidden">
+<h3>نتيجة الشعر</h3>
+<div class="score">10/10 ✨</div>
+<p>شعرك مميز وله طابع جميل خاص بيك ❤️</p>
+</div>
+</div>
+
+<!-- العين -->
+<div class="box">
+<h2>العين 👀</h2>
+<p>ارفع صورة عينك لوحدها</p>
+
+<input type="file" accept="image/*" id="eyesPhoto">
+
+<br>
+<img id="eyesPreview" class="preview hidden">
+
+<br>
+<button onclick="scan('eyes')">افحص العين</button>
+
+<p id="eyesLoading" class="loading hidden">جاري المسح... 🔍</p>
+
+<div id="eyesResult" class="result hidden">
+<h3>نتيجة العين</h3>
+<div class="score">10/10 ✨</div>
+<p>عينيك لها سحر خاص وبتضيف لمسة جميلة لتعبيرك ❤️</p>
+</div>
+</div>
+
+<!-- الشفايف -->
+<div class="box">
+<h2>الشفايف 😊</h2>
+<p>ارفع صورة الشفايف لوحدها</p>
+
+<input type="file" accept="image/*" id="lipsPhoto">
+
+<br>
+<img id="lipsPreview" class="preview hidden">
+
+<br>
+<button onclick="scan('lips')">افحص الشفايف</button>
+
+<p id="lipsLoading" class="loading hidden">جاري المسح... 🔍</p>
+
+<div id="lipsResult" class="result hidden">
+<h3>نتيجة الشفايف</h3>
+<div class="score">10/10 ✨</div>
+<p>ابتسامتك تضيف لك طاقة جميلة ومميزة ❤️</p>
+</div>
+</div>
+
+<!-- الوجه -->
+<div class="box">
+<h2>الوجه 🌸</h2>
+<p>ارفع صورة وجهك لوحدها</p>
+
+<input type="file" accept="image/*" id="facePhoto">
+
+<br>
+<img id="facePreview" class="preview hidden">
+
+<br>
+<button onclick="scan('face')">افحص الوجه</button>
+
+<p id="faceLoading" class="loading hidden">جاري المسح... 🔍</p>
+
+<div id="faceResult" class="result hidden">
+<h3>نتيجة الوجه</h3>
+<div class="score">10/10 ✨</div>
+<p>ملامحك مميزة وليها طابع خاص وجميل ❤️</p>
+</div>
+</div>
+
+<!-- الجسم -->
+<div class="box">
+<h2>الجسم 🌷</h2>
+<p>ارفع صورة للفحص</p>
+
+<input type="file" accept="image/*" id="bodyPhoto">
+
+<br>
+<img id="bodyPreview" class="preview hidden">
+
+<br>
+<button onclick="scan('body')">افحص الصورة</button>
+
+<p id="bodyLoading" class="loading hidden">جاري المسح... 🔍</p>
+
+<div id="bodyResult" class="result hidden">
+<h3>نتيجة الجسم</h3>
+<div class="body-result">
+غير واضح تفاصيل الجسم
+</div>
+<p>كل شخص مميز بطريقته الخاصة ❤️</p>
+</div>
+</div>
+
+<script>
+
+const sections = ["hair", "eyes", "lips", "face", "body"];
+
+sections.forEach(function(section) {
+
+  const photo = document.getElementById(section + "Photo");
+  const preview = document.getElementById(section + "Preview");
+
+  photo.addEventListener("change", function() {
+
+    if (photo.files.length > 0) {
+      preview.src = URL.createObjectURL(photo.files[0]);
+      preview.classList.remove("hidden");
+
+      document.getElementById(section + "Result")
+        .classList.add("hidden");
+    }
+
+  });
+
+});
+
+function scan(section) {
+
+  const photo = document.getElementById(section + "Photo");
+
+  if (!photo.files.length) {
+    alert("ارفع الصورة الأول");
+    return;
+  }
+
+  const loading = document.getElementById(section + "Loading");
+  const result = document.getElementById(section + "Result");
+
+  result.classList.add("hidden");
+  loading.classList.remove("hidden");
+
+  setTimeout(function() {
+    loading.classList.add("hidden");
+    result.classList.remove("hidden");
+  }, 3000);
+
+}
+
+</script>
+
+</body>
+</html>
